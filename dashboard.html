@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            max-width: 500px; 
+            margin: 50px auto; 
+            padding: 20px; 
+        }
+        input, button { 
+            padding: 10px; 
+            margin: 5px; 
+            width: 100%; 
+            box-sizing: border-box; 
+        }
+        button { 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+        }
+    </style>
+    
+</head>
+<body>
+    <h2>პროფილი</h2>
+    <div>
+        <button id="logout">გამოსვლა</button>
+    </div>
+    <script type="module" src="./auth.js"></script>
+    <script type="module">
+        import {user} from "./auth.js"
+        let myUser = new user(localStorage.getItem("authToken"));
+        document.getElementById("logout").addEventListener("click", () => {myUser.logout()});
+    </script>
+</body>
+</html>
